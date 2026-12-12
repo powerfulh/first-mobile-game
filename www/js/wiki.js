@@ -1,7 +1,7 @@
 import { ctx } from './core/canvas.js';
 import {
 	LOGICAL_W, LOGICAL_H, TOWER_ROLES, fusionRecipesWithMaterial, ACCENT_RED, INFO_BLUE, SLATE,
-	SHOCK_HP_RATIO, SHOCK_CHARGES_MAX, SHOCK_REGEN_SECONDS, SHOCK_FIXED_DAMAGE, HEALER_RANGE, HEALER_HP_THRESHOLD,
+	SHOCK_HP_RATIO, SHOCK_CHARGES_MAX, SHOCK_REGEN_SECONDS, SHOCK_FIXED_DAMAGE, HEALER_RANGE, HEALER_HP_THRESHOLD, BARRIER_RADIUS,
 } from './core/config.js';
 import { roundRect, hitButton, clamp } from './core/helpers.js';
 import { changeScene } from './scenes.js';
@@ -88,6 +88,7 @@ const ENEMY_ENTRIES = [
 			'enemy.barrierSpawner.desc3',
 			'enemy.barrierSpawner.desc4',
 		],
+		descriptionParams: { radius: BARRIER_RADIUS },
 	},
 	{
 		key: 'emp',
