@@ -1,7 +1,7 @@
 import { ctx } from './core/canvas.js';
 import {
 	LOGICAL_W, LOGICAL_H, TOWER_ROLES, fusionRecipesWithMaterial, ACCENT_RED, INFO_BLUE, SLATE,
-	SHOCK_HP_RATIO, SHOCK_CHARGES_MAX, SHOCK_REGEN_SECONDS, SHOCK_FIXED_DAMAGE, HEALER_RANGE, HEALER_HP_THRESHOLD, BARRIER_RADIUS,
+	SHOCK_CHARGES_MAX, SHOCK_REGEN_SECONDS, SHOCK_FIXED_DAMAGE, HEALER_RANGE, HEALER_HP_THRESHOLD, BARRIER_RADIUS,
 } from './core/config.js';
 import { roundRect, hitButton, clamp } from './core/helpers.js';
 import { changeScene } from './scenes.js';
@@ -9,6 +9,7 @@ import { drawEnemySprite } from './ui/sprite.js';
 import { drawTowerSprite } from './ui/sprite/tower.js';
 import { playButton } from './sfx.js';
 import { t } from './core/i18n.js';
+import { BARRIER_HP_RATIO, SHOCK_HP_RATIO } from './core/enemy-config.js';
 
 // ============ 레이아웃 ============
 const HEADER_H = 60;
@@ -88,7 +89,7 @@ const ENEMY_ENTRIES = [
 			'enemy.barrierSpawner.desc3',
 			'enemy.barrierSpawner.desc4',
 		],
-		descriptionParams: { radius: BARRIER_RADIUS },
+		descriptionParams: { radius: BARRIER_RADIUS, hp: BARRIER_HP_RATIO * 100 },
 	},
 	{
 		key: 'emp',

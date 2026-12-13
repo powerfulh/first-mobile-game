@@ -404,7 +404,6 @@ export const TOWER_BOMB_SWEEP_COUNT = 10;    // 자폭 시 발생하는 광역 �
 export const TOWER_BOMB_SWEEP_INTERVAL = 0.1; // 스윕 간 간격(초)
 
 // 충격 분산 적 — 피격 시 분산 횟수 1 소모, 들어온 데미지를 고정값으로 치환.
-export const SHOCK_HP_RATIO = 0.75; // 체력 배율 (일반 지상 적 대비)
 export const SHOCK_CHARGES_MAX = 3; // 분산 횟수 최대치 (= 공전 플라즈마 실드 수)
 export const SHOCK_REGEN_SECONDS = 0.5; // 횟수가 최대 미만일 때 1 회복에 걸리는 시간
 export const SHOCK_FIXED_DAMAGE = 0.1; // 분산 발동 시 실제로 들어가는 고정 데미지

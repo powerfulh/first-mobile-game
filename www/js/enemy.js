@@ -2,7 +2,7 @@ import { ctx } from './core/canvas.js';
 import {
 	LOGICAL_W, REGEN_HEAL_RATE, BARRIER_RADIUS, EMP_STUN_RANGE, EMP_STUN_SECONDS, ENEMY_SPEED_CAP_WAVE, ENEMY_SLOW_SPEED_FLOOR, AIR_COLOR, ACCENT_RED,
 	AIR_INTRO_KEY, BOSS_INTRO_KEY, SHIELD_INTRO_KEY, REGEN_INTRO_KEY, BARRIER_INTRO_KEY, EMP_INTRO_KEY, TRANSPORT_INTRO_KEY, SHOCK_INTRO_KEY,
-	SHOCK_HP_RATIO, SHOCK_CHARGES_MAX, SHOCK_REGEN_SECONDS, SHOCK_FX_SECONDS, HEALER_RANGE, HEALER_HP_THRESHOLD, HEALER_BOSS_RATE_CAP, HEALER_INTRO_KEY,
+	SHOCK_CHARGES_MAX, SHOCK_REGEN_SECONDS, SHOCK_FX_SECONDS, HEALER_RANGE, HEALER_HP_THRESHOLD, HEALER_BOSS_RATE_CAP, HEALER_INTRO_KEY,
 } from './core/config.js';
 import { getActiveMap } from './core/maps.js';
 import { game, hasSeenIntro } from './state.js';
@@ -10,6 +10,7 @@ import { pointToSegmentDist, round1, clamp } from './core/helpers.js';
 import { drawEnemySprite, drawShockShieldFx } from './ui/sprite.js';
 import { getNarrowRange } from './wave.js';
 import { t } from './core/i18n.js';
+import { BARRIER_HP_RATIO, SHOCK_HP_RATIO } from './core/enemy-config.js';
 
 // ============ 웨이브 / 적 통계 헬퍼 ============
 // 맵별 웨이브 구성 파라미터 (기본 = 맵1). 맵의 waveComposition이 객체면 그 위에 덮어씀.
@@ -216,8 +217,8 @@ export function spawnEnemy(spawner) {
 	const shielded = shieldsAllowed && Math.random() < getShieldChance(wave, spawner.spawnInterval);
 	let hp = isAir ? round1(baseHp * getAirHpRatio(wave)) : baseHp;
 	if (kind === 'emp') hp = round1(baseHp * 0.5); // EMP 적 — 일반 적의 절반
-	if (kind === 'shockDisperser') hp = round1(baseHp * SHOCK_HP_RATIO); // 충격 분산 적 — 일반 적의 75%
-	if (kind === 'healer') hp = baseHp; // 치료 적 — 공중이지만 HP는 일반 적과 동일 (공중 비율 미적용)
+	if (kind === 'barrierSpawner') hp = round1(baseHp * BARRIER_HP_RATIO); // 장벽 적
+	if (kind === 'shockDisperser') hp = round1(baseHp * SHOCK_HP_RATIO); // 충격 분산 적
 	const baseSpeed = getEnemyBaseSpeed(wave);
 	const speed = kind === 'regen' ? baseSpeed * 0.5
 		: kind === 'transport' ? baseSpeed * 0.75
