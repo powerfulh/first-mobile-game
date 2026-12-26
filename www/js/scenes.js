@@ -681,11 +681,6 @@ scenes.playing = {
 		}
 		if (game.paused) drawPausedOverlay();
 
-		if (game.modal) {
-			const intro = INTRO_MODALS[game.modal.type];
-			if (intro) intro.draw(game.modal);
-		}
-
 		if (this.statsOpen) {
 			// 웨이브 누적 데미지 상위 10 — 데미지 없는 타워는 집계 제외
 			const ranked = game.entities.towers
@@ -697,6 +692,11 @@ scenes.playing = {
 			drawStatsLayer(this.statsRect, ranked);
 		}
 
+		if (game.modal) {
+			const intro = INTRO_MODALS[game.modal.type];
+			if (intro) intro.draw(game.modal);
+		}
+
 		if (this.settingsOpen) drawSettingsModal(playingSettingsButtons);
 
 		if (game.toast) drawToast(game.toast);
@@ -704,6 +704,15 @@ scenes.playing = {
 	pointerDown(p) {
 		if (this.settingsOpen) {
 			if (settingsModalTap(p, playingSettingsButtons)) this.settingsOpen = false;
+			return;
+		}
+		if (game.modal) {
+			const intro = INTRO_MODALS[game.modal.type];
+			if (intro && hitButton(intro.confirmBtn, p)) {
+				playButton();
+				if (intro.key) setIntroSeen(intro.key); // key 없는 모달(맵 해금)은 매번 표시라 기록 없음
+				game.modal = null;
+			}
 			return;
 		}
 		// 통계 레이어(PIP) — 바깥 탭은 닫기, 안쪽 탭은 이동 드래그 시작
@@ -716,16 +725,7 @@ scenes.playing = {
 			this.statsDrag = { dx: p.x - this.statsRect.x, dy: p.y - this.statsRect.y };
 			return;
 		}
-		if (game.modal) {
-			const intro = INTRO_MODALS[game.modal.type];
-			if (intro && hitButton(intro.confirmBtn, p)) {
-				playButton();
-				if (intro.key) setIntroSeen(intro.key); // key 없는 모달(맵 해금)은 매번 표시라 기록 없음
-				game.modal = null;
-			}
-			return;
-		}
-
+		// 왼쪽 아래 HUD 컨트롤
 		if (!game.selectedTower && hitButton(hudToggleButton, p)) {
 			this.controlsOpen = !this.controlsOpen;
 			playButton();
